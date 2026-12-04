@@ -259,6 +259,7 @@ p{max-width:72ch}
   .header-phone small{display:none}
 }
 @media (max-width:960px){
+  .header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--gr-950)}
   .burger{display:block}
   .header-phone{display:none}
   .nav{position:fixed;top:76px;left:0;right:0;bottom:0;background:var(--gr-950);flex-direction:column;padding:24px;gap:0;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s;margin:0;overflow-y:auto}
@@ -289,3 +290,4 @@ p{max-width:72ch}
 .ph [data-icon]{display:flex;justify-content:center;width:34%;max-width:110px}
 .ph [data-icon] svg{width:100%}
 .contact-line [data-icon],.btn [data-icon]{display:flex}
+.menu-open .wa-float{display:none}

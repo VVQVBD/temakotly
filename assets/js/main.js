@@ -55,7 +55,7 @@
       '<button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button></div>';
     var burger = document.getElementById("burger"), navEl = document.getElementById("nav");
     burger.addEventListener("click", function () {
-      navEl.classList.toggle("open"); burger.classList.toggle("x");
+      navEl.classList.toggle("open"); burger.classList.toggle("x"); document.body.classList.toggle("menu-open", navEl.classList.contains("open"));
       document.body.style.overflow = navEl.classList.contains("open") ? "hidden" : "";
     });
   }
