@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /spasibo/
+
+Sitemap: https://vvqvbd.github.io/tema-site/sitemap.xml
