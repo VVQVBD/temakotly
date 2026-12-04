@@ -167,7 +167,7 @@
       '<div class="field"><label for="f-msg">Описание объекта</label><textarea id="f-msg" name="Сообщение" placeholder="Тип объекта, площадь, город, требуемая мощность"></textarea></div>' +
       '<label class="file">' + ICON.clip + '<span class="file-name">Прикрепить чертёж, ТЗ или спецификацию (до 10 МБ)</span><input type="file" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf,.jpg,.jpeg,.png,.zip,.rar"></label>' +
       '<p class="agree">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>' +
-      '<div class="form-btns"><button class="btn" type="submit">' + ICON.mail + 'Отправить на почту</button>' +
+      '<div class="form-btns"><button class="btn" type="submit">' + ICON.mail + 'На почту</button>' +
       '<button class="btn btn-wa" type="button" data-wa-send>' + ICON.wa + 'В WhatsApp</button></div>' +
       '<p class="agree" style="margin:12px 0 0">Файл прикрепляется только при отправке на почту. В WhatsApp его можно добавить в чат после отправки.</p></form>';
   });
