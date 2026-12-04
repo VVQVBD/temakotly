@@ -24,7 +24,7 @@ p{max-width:72ch}
 .header{position:sticky;top:0;z-index:50;background:rgba(11,13,14,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--gr-700)}
 .nav .nav-phone{display:none}
 .header .wrap{display:flex;align-items:center;gap:28px;height:76px}
-.logo img{height:52px;width:auto}
+.logo img{height:50px;width:auto}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{color:var(--metal-light);font-family:var(--f-head);text-transform:uppercase;letter-spacing:.06em;font-size:15px;padding:8px 12px;border-bottom:2px solid transparent;transition:.2s}
 .nav a:hover,.nav a.active{color:var(--white);border-color:var(--em-500)}
@@ -90,7 +90,7 @@ p{max-width:72ch}
 /* About split */
 .split{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
 .split-media{position:relative}
-.split-media img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.split-media img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 42%}
 .split-media:before{content:"";position:absolute;left:-18px;top:-18px;width:40%;height:40%;border-left:3px solid var(--em-500);border-top:3px solid var(--em-500)}
 .split p+p{margin-top:16px}
 .checks{margin-top:26px;display:grid;gap:12px}
@@ -200,6 +200,8 @@ p{max-width:72ch}
 .file svg{width:26px;height:26px;color:var(--em-600);flex:none}
 .agree{font-size:12px;color:var(--muted);margin:14px 0 20px}
 .form .btn{width:100%}
+.form-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.form-btns{grid-template-columns:1fr}}
 .form-info .contact-line{display:flex;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--gr-700)}
 .form-info .contact-line svg{width:28px;height:28px;color:var(--em-400);flex:none}
 .form-info .contact-line small{display:block;color:var(--metal);text-transform:uppercase;font-size:12px;letter-spacing:.08em}
@@ -223,7 +225,7 @@ p{max-width:72ch}
 .footer h4{color:var(--white);font-size:16px;margin-bottom:18px;letter-spacing:.08em}
 .footer li{margin-bottom:9px}
 .footer a:hover{color:var(--em-400)}
-.footer .logo img{height:64px;margin-bottom:18px}
+.footer .logo img{height:54px;margin-bottom:18px}
 .footer-bottom{border-top:1px solid var(--gr-700);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
 
 /* Floating WhatsApp */

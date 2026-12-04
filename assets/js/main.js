@@ -49,7 +49,7 @@
   var header = document.getElementById("header");
   if (header) {
     header.className = "header";
-    header.innerHTML = '<div class="wrap"><a class="logo" href="' + u("") + '" aria-label="ТЕМА — на главную"><img src="' + u("assets/img/logo.jpg") + '" alt="ТЕМА — промышленное отопление" width="91" height="52"></a>' +
+    header.innerHTML = '<div class="wrap"><a class="logo" href="' + u("") + '" aria-label="ТЕМА — на главную"><img src="' + u("assets/img/logo.svg") + '" alt="ТЕМА — промышленное отопление" width="195" height="52"></a>' +
       '<nav class="nav" id="nav">' + nav + '<a class="nav-phone" href="tel:' + S.phoneRaw + '">' + S.phone + "</a></nav>" +
       '<a class="header-phone" href="tel:' + S.phoneRaw + '"><small>Работаем по всему Казахстану</small>' + S.phone + "</a>" +
       '<button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button></div>';
@@ -65,7 +65,7 @@
   if (footer) {
     footer.className = "footer";
     footer.innerHTML = '<div class="wrap"><div class="footer-grid">' +
-      '<div><a class="logo" href="' + u("") + '"><img src="' + u("assets/img/logo.jpg") + '" alt="ТЕМА" loading="lazy"></a><p>Производство, поставка и монтаж промышленного отопительного оборудования по всему Казахстану.</p></div>' +
+      '<div><a class="logo" href="' + u("") + '"><img src="' + u("assets/img/logo.svg") + '" alt="ТЕМА — промышленное отопление" loading="lazy"></a><p>Производство, поставка и монтаж промышленного отопительного оборудования по всему Казахстану.</p></div>' +
       "<div><h4>Разделы</h4><ul>" + links.map(function (l) { return '<li><a href="' + u(l[0]) + '">' + l[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>Оборудование</h4><ul>" + window.CATEGORIES.map(function (c) { return '<li><a href="' + u("produkciya/#" + c.id) + '">' + c.name + "</a></li>"; }).join("") + "</ul></div>" +
       '<div><h4>Контакты</h4><ul><li><a href="tel:' + S.phoneRaw + '">' + S.phone + '</a></li><li><a href="mailto:' + S.email + '">' + S.email + '</a></li><li><a href="' + WA + '" target="_blank" rel="noopener">Написать в WhatsApp</a></li><li>Весь Казахстан</li></ul></div>' +
@@ -167,7 +167,9 @@
       '<div class="field"><label for="f-msg">Описание объекта</label><textarea id="f-msg" name="Сообщение" placeholder="Тип объекта, площадь, город, требуемая мощность"></textarea></div>' +
       '<label class="file">' + ICON.clip + '<span class="file-name">Прикрепить чертёж, ТЗ или спецификацию (до 10 МБ)</span><input type="file" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf,.jpg,.jpeg,.png,.zip,.rar"></label>' +
       '<p class="agree">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>' +
-      '<button class="btn" type="submit">Отправить заявку</button></form>';
+      '<div class="form-btns"><button class="btn" type="submit">' + ICON.mail + 'Отправить на почту</button>' +
+      '<button class="btn btn-wa" type="button" data-wa-send>' + ICON.wa + 'В WhatsApp</button></div>' +
+      '<p class="agree" style="margin:12px 0 0">Файл прикрепляется только при отправке на почту. В WhatsApp его можно добавить в чат после отправки.</p></form>';
   });
   document.querySelectorAll("form.lead-form").forEach(function (f) {
     f.action = S.formEndpoint;
@@ -190,6 +192,18 @@
     }
     var phone = f.querySelector('input[type="tel"]');
     if (phone) phone.addEventListener("focus", function () { if (!phone.value) phone.value = "+7 "; });
+    var waBtn = f.querySelector("[data-wa-send]");
+    if (waBtn) waBtn.addEventListener("click", function () {
+      var name = f.querySelector('[name="Имя"]'), tel = f.querySelector('[name="Телефон"]');
+      if (!name.reportValidity() || !tel.reportValidity()) return;
+      var val = function (n) { var el = f.querySelector('[name="' + n + '"]'); return el && el.value.trim(); };
+      var lines = ["Здравствуйте! Заявка с сайта ТЕМА", "Имя: " + val("Имя"), "Телефон: " + val("Телефон")];
+      if (val("Компания")) lines.push("Компания: " + val("Компания"));
+      if (val("email")) lines.push("E-mail: " + val("email"));
+      lines.push("Что требуется: " + val("Услуга"));
+      if (val("Сообщение")) lines.push("Объект: " + val("Сообщение"));
+      window.open("https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    });
     f.addEventListener("submit", function () {
       var b = f.querySelector('button[type="submit"]'); if (b) { b.disabled = true; b.textContent = "Отправляем…"; }
     });
